@@ -1,0 +1,182 @@
+
+* {
+
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+
+:root {
+    --color-primario: #2c3e50;
+    --color-secundario: #FAF9F6;
+    --color-acento: #e67e22; 
+    --title-size: clamp(1.8rem, 4vw, 3rem);
+}
+
+@import url('https://fonts.googleapis.com/css2?family=Abel&family=Inder&family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap');
+
+
+body {
+    font-family: "Inter", sans-serif; 
+    background-color: var(--color-secundario); 
+    color: var(--color-primario); 
+    line-height: 1.6;
+    padding: 1.5rem;
+    max-width: 1000px;
+    margin: 0 auto;
+}
+
+header {
+    display: flex;
+    justify-content: space-between; 
+    align-items: center;            
+    padding: 1.5rem 0;
+    border-bottom: 2px solid var(--color-primario);
+    margin-bottom: 2.5rem;
+}
+
+h1 {
+    font-size: var(--title-size);         
+    font-weight: 700;          
+    color: var(--color-primario); 
+}
+
+h2 {
+    font-size: 2rem;
+    margin-top: 2rem;
+    margin-bottom: 1rem;
+    color: var(--color-primario);
+}
+
+h3 {
+    font-size: 1.5rem;          
+    font-weight: 600;           
+    margin-bottom: 0.8rem;
+    color: var(--color-primario);
+}
+
+p {
+    font-size: 1.1rem;
+    margin-bottom: 1.2rem; 
+}
+
+
+.menu-nav {
+    list-style: none; 
+    display: flex;    
+    gap: 1.5rem; 
+        
+}
+
+.menu-link {
+    text-decoration: none;
+    color: var(--color-primario);
+    font-weight: 600;
+    transition: color 0.2s; 
+}
+
+.menu-link:hover {
+    color: var(--color-acento); /* Un toque de color al pasar el mouse */
+}
+
+main article {
+    display: grid;
+    grid-template-columns: 1fr;         
+    gap: 1rem;   
+
+    grid-template-areas:
+        "titulo"
+        "imagen"
+        "descripcion"
+        "seccion1"
+        "seccion2"
+        "seccion3";
+                       
+}
+
+main article > h2 { grid-area: titulo; }
+main article > figure { grid-area: imagen; }
+main article > p:first-of-type { grid-area: descripcion; }
+main article > section:nth-of-type(1) { grid-area: seccion1; }
+main article > section:nth-of-type(2) { grid-area: seccion2; }
+main article > section:nth-of-type(3) { grid-area: seccion3; }
+
+@media (min-width: 1024px) {
+  main article {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-template-areas:
+      "titulo    titulo    titulo"
+      "imagen    descripcion descripcion"
+      "seccion1  seccion2  seccion3";
+  }
+  
+}
+
+main article section {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+}
+
+main article section, main article figure {
+    background-color: #ffffff;
+    padding: 2rem;                  
+    border: 1px solid #e1e1e1;      
+    border-radius: 8px;             
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.02); 
+}
+
+
+
+ul {
+    margin-bottom: 1.5rem;
+    padding-left: 1.5rem; 
+}
+
+li {
+    margin-bottom: 0.5rem;
+}
+
+footer {
+    margin-top: 3rem;
+    padding-top: 1.5rem;
+    border-top: 1px solid var(--color-primario); 
+    text-align: center;
+}
+
+footer ul {
+    display: flex;
+    justify-content: center;
+    gap: 1rem;
+    list-style: none;
+    padding: 0;
+}
+
+main section ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem;
+    list-style: none;
+    padding-left: 0;
+}
+
+main section ul li {
+    background-color: var(--color-secundario);
+    padding: 0.6rem 1.2rem;
+    border-radius: 4px;
+    border: 1px solid #d0d0d0;
+}
+
+figure img {
+    max-width: 100%;
+    height: auto;
+    border-radius: 4px;
+    margin-top: 1rem;
+}
+figcaption {
+    font-style: italic;
+    font-size: 0.9rem;
+    margin-top: 0.5rem;
+    color: #555;
+}
